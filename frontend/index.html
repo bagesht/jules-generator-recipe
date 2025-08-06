@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #282c34;
+            color: white;
+            text-align: center;
+        }
+        #search-container {
+            margin: 20px;
+        }
+        #ingredients {
+            padding: 10px;
+            font-size: 16px;
+            width: 300px;
+        }
+        #search-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #recipes {
+            margin-top: 20px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .recipe-card {
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <h1>Recipe Finder</h1>
+    <div id="search-container">
+        <input type="text" id="ingredients" placeholder="Enter ingredients, separated by commas">
+        <button id="search-button">Search</button>
+    </div>
+    <div id="recipes"></div>
+
+    <script>
+        const ingredientsInput = document.getElementById('ingredients');
+        const searchButton = document.getElementById('search-button');
+        const recipesContainer = document.getElementById('recipes');
+
+        searchButton.addEventListener('click', async () => {
+            const ingredients = ingredientsInput.value.split(',').map(item => item.trim());
+
+            try {
+                const response = await fetch(`http://127.0.0.1:5000/api/recipes?${new URLSearchParams({ ingredients }).toString()}`);
+                const recipes = await response.json();
+
+                recipesContainer.innerHTML = ''; // Clear previous results
+
+                if (recipes.length === 0) {
+                    recipesContainer.innerHTML = '<p>No recipes found with these ingredients.</p>';
+                } else {
+                    recipes.forEach(recipe => {
+                        const recipeCard = document.createElement('div');
+                        recipeCard.className = 'recipe-card';
+                        recipeCard.innerHTML = `
+                            <h2>${recipe.name}</h2>
+                            <p><strong>Ingredients:</strong> ${recipe.ingredients.join(', ')}</p>
+                            <p><strong>Instructions:</strong> ${recipe.instructions}</p>
+                        `;
+                        recipesContainer.appendChild(recipeCard);
+                    });
+                }
+            } catch (error) {
+                console.error('Error fetching recipes:', error);
+                recipesContainer.innerHTML = '<p>Error fetching recipes. Please check the console for details.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

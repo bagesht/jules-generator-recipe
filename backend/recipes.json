@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Spaghetti Carbonara",
+        "ingredients": ["spaghetti", "eggs", "parmesan cheese", "bacon", "black pepper"],
+        "instructions": "1. Cook spaghetti. 2. Cook bacon. 3. Whisk eggs and cheese. 4. Combine everything."
+    },
+    {
+        "name": "Scrambled Eggs",
+        "ingredients": ["eggs", "milk", "butter", "salt", "pepper"],
+        "instructions": "1. Whisk eggs, milk, salt, and pepper. 2. Melt butter in a pan. 3. Cook the egg mixture."
+    },
+    {
+        "name": "Omelette",
+        "ingredients": ["eggs", "cheese", "mushrooms", "onions", "butter"],
+        "instructions": "1. Sauté mushrooms and onions. 2. Whisk eggs. 3. Cook eggs in a pan with butter, add cheese and vegetables."
+    },
+    {
+        "name": "Grilled Cheese Sandwich",
+        "ingredients": ["bread", "cheese", "butter"],
+        "instructions": "1. Butter one side of each slice of bread. 2. Place cheese between the slices. 3. Grill until golden brown."
+    }
+]
